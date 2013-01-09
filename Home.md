@@ -1,5 +1,7 @@
-Welcome to the labgeeks-buildout wiki!
+Welcome to the labgeeks wiki!
 
-For information on making a production server see [how to deploy with apache](wiki/How-to-deploy-with-apache).
+Labgeeks is a suite of django apps for managing student staff at the University of Washington.
 
-To get a dev setup, see [how to make a development setup](wiki/How-to-make-a-development-setup).
+The following pages are some notes on how we get things set up and running in a few environments:
+* [Development on Ubuntu (11, 12) or Mac OS X](wiki/Development-Ubuntu-11-12-Mac-OS-X)
+* [Apache on Ubuntu (11, 12)](wiki/Ubuntu-11-12-Production-Deployment)
