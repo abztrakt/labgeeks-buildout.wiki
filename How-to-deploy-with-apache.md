@@ -28,7 +28,7 @@ syncdb, migrate, test
 
 if moving an old labgeeksrpg site to the new labgeeks structure, see migrating from old labgeeks
 
-in sites-available/default, add:
+in /etc/apache2/sites-available/default, add:
 ***
 
 ServerName your.server's.name
