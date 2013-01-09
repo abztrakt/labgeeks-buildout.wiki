@@ -68,6 +68,6 @@ WSGISriptAlias / /var/django/labgeeks-buildout/bin/labgeeks.wsgi
 
 give www-data group write privileges over /var/www (chmod g+w www/)
 
-create uploads and static dirs in /var/www/, make sure they are group www-data (see [migrating from old labgeeks](Migrating-from-old-labgeeksrpg-production-server) for details on moving uploads to the new server)
+create uploads and static dirs in /var/www/, make sure they are group www-data (see [migrating from old labgeeks](Database-migration-labgeeksrpg-to-labgeeks) for details on moving uploads to the new server)
 
 labgeeks collectstatic
