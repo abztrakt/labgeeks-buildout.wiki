@@ -12,15 +12,19 @@ To dump, go to your old labgeeksrpg server and execute this command
 Use scp or sftp to move the file nameoffile.sql (or whateveryoucalledit.sql) to the new server and go to the directory where you put it.
 
 To load the data, execute this command before running syncdb (if your database has tables from syncdb or migrate when you load data, the migrate step will fail)
+
 `mysql -u root -p labgeeks < nameoffile.sql`
 
 cd into /var/django/labgeeks-buildout/extras/
 
 To migrate your old db to the new schema, execute this command
+
 `mysql -u root -p labgeeks < labgeeksmigration.sql`
 
 You will now need to reset south.  With your labgeeks-buildout virtualenv activated, execute these commands
+
 `labgeeks reset south`
+
 `labgeeks migrate --all --fake 0001`
 
 Continue with the instructions for deploying to Apache.
