@@ -33,7 +33,7 @@ change database
 
 enter mysql prompt, create database corresponding to name entered in local_settings.py
 
-if moving an old labgeeksrpg site to the new labgeeks structure, see [migrating from old labgeeks](Migrating-from-old-labgeeksrpg-production-server) for the steps you need to perform before moving on.
+if moving an old labgeeksrpg site to the new labgeeks structure, see [migrating from old labgeeks](wiki/Database-migration-labgeeksrpg-to-labgeeks) for the steps you need to perform before moving on.
 
 register the db user you specified in local_settings.py with the database.  Enter the mysql prompt and execute this query:
 
