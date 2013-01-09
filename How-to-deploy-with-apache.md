@@ -5,7 +5,7 @@ make group www-data, chmod g+w, add yourself to www-data (gpasswd)
 
 make baseline virtualenv alongside project (was not used, delete step?)
 
-git clone project
+git clone git://github.com/abztrakt/labgeeks-buildout.git
 
 apt-get install mysql-server libmysqlclient-dev git-core build-essential python-setuptools python-dev libapache2-mod-wsgi
 
@@ -29,7 +29,6 @@ syncdb, migrate, test
 if moving an old labgeeksrpg site to the new labgeeks structure, see migrating from old labgeeks
 
 in sites-available/default, add:
-
 ***
 
 ServerName your.server's.name
