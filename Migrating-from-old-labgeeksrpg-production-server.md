@@ -1,4 +1,4 @@
-The app structure is very different in the new labgeeks, so you should build the app from scratch as detailed in how to deploy to apache.  Below are instructions to help you move your old database and uploaded files over to the new app.
+The app structure is very different in the new labgeeks, so you should build the app from scratch as detailed in [how to deploy with apache](How-to-deploy-with-apache).  Below are instructions to help you move your old database and uploaded files over to the new app.
 
 ***
 
@@ -27,6 +27,6 @@ You will now need to reset south.  With your labgeeks-buildout virtualenv activa
 
 `labgeeks migrate --all --fake 0001`
 
-Continue with the instructions for deploying to Apache.
+Continue with the instructions in [how to deploy with apache](How-to-deploy-with-apache).
 
 When you get to the end of those instructions, move your uploads folder to the new server.  The uploads folder's home on the new server is in /var/www/.  You can use sftp into your old labgeeksrpg from /var/www/ and get -r uploads/ or you can tar the uploads folder, scp it to /var/www/ on the new server and untar it.  Then just make sure the uploads folder (and all folders inside) is group www-data and the group has write permission (chgrp www-data uploads/, chmod g+w uploads/)
