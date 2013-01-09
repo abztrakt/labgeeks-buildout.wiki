@@ -23,10 +23,9 @@ change database
 
 enter mysql prompt, create database corresponding to name entered in local_settings.py
 
-if starting from scratch:
-syncdb, migrate, test
+if moving an old labgeeksrpg site to the new labgeeks structure, see migrating from old labgeeks for the steps you need to perform before moving on.
 
-if moving an old labgeeksrpg site to the new labgeeks structure, see migrating from old labgeeks
+syncdb, migrate, test (in the new labgeeks, the binary 'labgeeks' performs the same function as 'python manage.py')
 
 in /etc/apache2/sites-available/default, add:
 ***
@@ -61,6 +60,6 @@ MEDIA_ROOT = '/var/www/uploads/'
 STATIC_ROOT = '/var/www/static/'
 STATICFILES_DIRS : change uploads to "/var/www/uploads"
 
-create uploads and static dirs in /var/www/, make sure they are group www-data
+create uploads and static dirs in /var/www/, make sure they are group www-data (see how to migrate old labgeeks for details on moving uploads to the new server)
 
 labgeeks collectstatic
