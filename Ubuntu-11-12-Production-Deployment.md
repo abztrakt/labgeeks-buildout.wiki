@@ -1,4 +1,4 @@
-These are some notes on how we got things running under Ubuntu 11 & 12. We'd like to get buildout to take care of more of the steps wthat need to be done by hand eventually.
+These are some notes on how we got things running under Ubuntu 11 & 12. We'd like to get buildout to take care of more of the steps that need to be done by hand eventually.
 
 mkdir /var/django and cd in (don't put project in /var/www because of potential conflicts with other apache things)
 
