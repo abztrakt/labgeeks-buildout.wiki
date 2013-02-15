@@ -8,7 +8,7 @@ easy_install virtualenv
 
 make project a virtual env (virtualenv labgeeks-buildout)
 
-cd labgeeks-buildout, source bin/activate, python bootstrap.py
+cd labgeeks-buildout, source bin/activate, python bootstrap.py  (if you get an attribute error here, try pip install distribute)
 
 buildout
 
