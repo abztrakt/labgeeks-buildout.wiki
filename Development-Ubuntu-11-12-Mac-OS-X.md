@@ -1,37 +1,46 @@
 checkout the buildout
 
-    git clone git://github.com/abztrakt/labgeeks-buildout.git
+    git clone git://github.com/abztrakt/labgeeks-buildout.git labgeeks
 
-apt-get install mysql-server libmysqlclient-dev git-core build-essential python-setuptools python-dev libapache2-mod-wsgi
+install dependencies (ubuntu)
 
-easy_install virtualenv
+    apt-get install mysql-server libmysqlclient-dev git-core build-essential python-setuptools python-dev libapache2-mod-wsgi
 
-make project a virtual env (virtualenv labgeeks-buildout)
+if you need virtualenv
 
-cd labgeeks-buildout, source bin/activate, python bootstrap.py  (if you get an attribute error here, try pip install distribute)
+    easy_install virtualenv
 
-buildout
+make project a virtual env
 
-cp sample_local_settings.py local_setting.py --> edit local_settings.py
+    virtualenv --no-site-packages labgeeks
 
-changes in local_settings.py:
-PATH_TO_APP
-ADMINS
-DATABASES
+activate virtualenv then bootstrap, then buildout
 
+    cd labgeeks
+    source bin/activate
+    python bootstrap.py
+    buildout -c dev.cfg
 
-if using mysql:
-***
-enter mysql prompt, create database corresponding to name entered in local_settings.py
+set up your local settings
 
-register the db user you specified in local_settings.py with the database.  Enter the mysql prompt and execute this query:
+    cd labgeeks
+    cp sample_local_settings.py local_settings.py
+    vim local_settings.py
 
-`GRANT ALL PRIVILEGES ON (insert name).* TO '(insert user)'@'localhost' IDENTIFIED BY '(insert password)' WITH GRANT OPTION;`
-***
-syncdb, migrate, test (in the new labgeeks, the binary 'labgeeks' performs the same function as 'python manage.py')
+change these values in local_settings.py to something appropriate for your install:
+
+    PATH_TO_APP (make this the path to your local_settings file)
+    ADMINS
+    DATABASES
+
+setup and test your data/database
+
+    labgeeks syncdb
+    labgeeks migrate
+    labgeeks test
 
 fork all labgeeks apps and labgeeks-buildout from [abztrakt](http://github.com/abztrakt)
 
 in each app (located in labgeeks-buildout/src) and in labgeeks-buildout, set remotes for the repo
 
-`git remote add remotename git@github.com:yourgithubname/reponame`
+    git remote add remotename git@github.com:yourgithubname/reponame
