@@ -1,6 +1,6 @@
-go to whatever directory you want to put labgeeks in
+checkout the buildout
 
-git clone git://github.com/abztrakt/labgeeks-buildout.git
+    git clone git://github.com/abztrakt/labgeeks-buildout.git
 
 apt-get install mysql-server libmysqlclient-dev git-core build-essential python-setuptools python-dev libapache2-mod-wsgi
 
