@@ -70,6 +70,7 @@ set up database
 in /etc/apache2/sites-available/default, add:
 ***
 
+** unfinished from here - auth still needs to go in! **
 ServerName your.server's.name
 Alias /robots.txt /var/www/robots.txt
 
