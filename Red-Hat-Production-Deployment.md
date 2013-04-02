@@ -14,35 +14,58 @@ make project a virtual env (virtualenv labgeeks)
 
     virtualenv --no-site-packages labgeeks
 
-activate and bootstrap the buildout
+the activate script may need some additonal PATHs
+
+edit bin/activate around line 45:
+(add mysql_config location to PATH and add mysql lib and bin location to LD_RUN_PATH)
+
+I changed:
+
+    45 _OLD_VIRTUAL_PATH="$PATH"
+    46 PATH="$VIRTUAL_ENV/bin:$PATH"
+    47 export PATH
+
+to:
+
+    45 _OLD_VIRTUAL_PATH="$PATH"
+    46 PATH="$VIRTUAL_ENV/bin:$PATH"
+    47 PATH="/usr/local/mysql-5.5.27-linux2.6-x86_64/bin:$PATH"
+    48 export PATH
+    49 LD_RUN_PATH="/usr/local/mysql-5.5.27-linux2.6-x86_64/lib:/usr/local/mysql-5.5.27-linux2.6-x86_64/bin:$LD_RUN_PATH"
+    50 export LD_RUN_PATH
+
+activate, bootstrap, and buildout
 
     cd labgeeks
     source bin/activate
     python bootstrap.py
+    buildout
 
-buildout
+tweak some things in local_settings.py
+    cp labgeeks/sample_local_settings.py labgeeks/local_setting.py
 
-cp sample_local_settings.py local_setting.py --> edit local_settings.py
+edit labgeeks/local_settings.py
 
 changes in local_settings.py:
-PATH_TO_APP = '/var/django/labgeeks-buildout/labgeeks/'
-ADMINS : add yourself and anyone relevant in this section in the format specified
-DATABASES : edit as appropriate (use mysql!), remember the name, user and password.
-MEDIA_ROOT = '/var/www/uploads/'
-STATIC_ROOT = '/var/www/static/'
-STATICFILES_DIRS : change uploads to "/var/www/uploads"
 
-change database 
-
-enter mysql prompt, create database corresponding to name entered in local_settings.py
+    PATH_TO_APP = '/var/django/labgeeks-buildout/labgeeks/'
+    ADMINS : add yourself and anyone relevant in this section in the format specified
+    DATABASES : edit as appropriate (use mysql!), remember the name, user and password.
+    MEDIA_ROOT = '/var/www/uploads/'
+    STATIC_ROOT = '/var/www/static/'
+    STATICFILES_DIRS : change uploads to "/var/www/uploads"
 
 if moving an old labgeeksrpg site to the new labgeeks structure, see [migrating from old labgeeks](Database-migration-labgeeksrpg-to-labgeeks) for the steps you need to perform before moving on.
 
-register the db user you specified in local_settings.py with the database.  Enter the mysql prompt and execute this query:
+set up database 
 
-`GRANT ALL PRIVILEGES ON (insert name).* TO '(insert user)'@'localhost' IDENTIFIED BY '(insert password)' WITH GRANT OPTION;`
+    mysql -u root -p
+    mysql> create database DBNAME;
+    mysql> GRANT ALL PRIVILEGES ON (insert name).* TO '(insert user)'@'localhost' IDENTIFIED BY '(insert password)' WITH GRANT OPTION;
 
-syncdb, migrate, test (in the new labgeeks, the binary 'labgeeks' performs the same function as 'python manage.py')
+    labgeeks syncdb
+    labgeeks migrate
+    labgeeks test
 
 in /etc/apache2/sites-available/default, add:
 ***
