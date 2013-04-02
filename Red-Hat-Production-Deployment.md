@@ -1,21 +1,24 @@
 These are some notes on how we got things running under Red Hat. We'd like to get buildout to take care of more of the steps that need to be done by hand eventually.
 
-mkdir /data/django and cd in (don't put project in /var/www because of potential conflicts with other apache things)
+    cd /data/labtools/ (don't put project in /var/www because of potential conflicts with other apache things)
 
-change permissions on django folder:
-make group www-data, chmod g+w, add yourself to www-data (gpasswd)
+make baseline virtualenv alongside project
 
-make baseline virtualenv alongside project (was not used, delete step?)
+    virtualenv --no-site-packages baseline
 
-git clone git://github.com/abztrakt/labgeeks-buildout.git
+checkout the repo
 
-apt-get install mysql-server libmysqlclient-dev git-core build-essential python-setuptools python-dev libapache2-mod-wsgi
+    git clone git://github.com/abztrakt/labgeeks-buildout.git labgeeks
+    
+make project a virtual env (virtualenv labgeeks)
 
-easy_install virtualenv
+    virtualenv --no-site-packages labgeeks
 
-make project a virtual env (virtualenv labgeeks-buildout)
+activate and bootstrap the buildout
 
-cd labgeeks-buildout, source bin/activate, python bootstrap.py
+    cd labgeeks
+    source bin/activate
+    python bootstrap.py
 
 buildout
 
