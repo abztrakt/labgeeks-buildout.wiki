@@ -41,6 +41,6 @@ setup and test your data/database
 
 fork all labgeeks apps and labgeeks-buildout from [abztrakt](http://github.com/abztrakt)
 
-in each app (located in labgeeks-buildout/src) and in labgeeks-buildout, set remotes for the repo
+in each app (located in labgeeks/src) and in labgeeks, set remotes for the repo
 
     git remote add remotename git@github.com:yourgithubname/reponame
