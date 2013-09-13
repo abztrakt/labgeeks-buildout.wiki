@@ -29,7 +29,7 @@ set up your local settings
 
 change these values in local_settings.py to something appropriate for your install:
 
-    PATH_TO_APP (make this the path to your local_settings file)
+    APP_DIR (make this the path to your local_settings file)
     ADMINS
     DATABASES
 
