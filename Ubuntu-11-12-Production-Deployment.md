@@ -28,17 +28,17 @@ edit local_settings.py
 
 changes in local_settings.py:
 
-`PATH_TO_APP` = '/var/django/labgeeks-buildout/labgeeks/'
+`PATH_TO_APP` = `/var/django/labgeeks-buildout/labgeeks/`
 
 `ADMINS` : add yourself and anyone relevant in this section in the format specified
 
 `DATABASES` : edit as appropriate (use mysql!), remember the name, user and password
 
-`MEDIA_ROOT` = '`/var/www/uploads/`'
+`MEDIA_ROOT` = `/var/www/uploads/`
 
-`STATIC_ROOT` = '`/var/www/static/`'
+`STATIC_ROOT` = `/var/www/static/`
 
-`STATICFILES_DIRS` : change uploads to '`/var/www/uploads`'
+`STATICFILES_DIRS` : change uploads to `/var/www/uploads`
 
 
 change database 
