@@ -43,7 +43,7 @@ syncdb, migrate, test (in the new labgeeks, the binary 'labgeeks' performs the s
 
 in /etc/apache2/sites-available/default, add:
 ***
-
+```
 ServerName your.server's.name
 Alias /robots.txt /var/www/robots.txt
 
@@ -63,7 +63,7 @@ Order allow,deny
 Allow from all
 
 WSGISriptAlias / /var/django/labgeeks-buildout/bin/labgeeks.wsgi
-
+```
 ***
 
 give www-data group write privileges over /var/www (chmod g+w www/)
