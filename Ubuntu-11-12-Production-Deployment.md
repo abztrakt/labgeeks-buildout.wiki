@@ -69,8 +69,10 @@ Alias /static /var/www/static
 Alias /uploads /var/www/upload
 <Directory /var/www/static>
 </Directory>
+```
 
 In each directory directive, add
+```
 Order allow,deny
 Allow from all
 
