@@ -69,14 +69,14 @@ Alias /static /var/www/static
 Alias /uploads /var/www/upload
 <Directory /var/www/static>
 </Directory>
+
+WSGISriptAlias / /var/django/labgeeks-buildout/bin/labgeeks.wsgi
 ```
 
 In each directory directive, add
 ```
 Order allow,deny
 Allow from all
-
-WSGISriptAlias / /var/django/labgeeks-buildout/bin/labgeeks.wsgi
 ```
 ***
 
