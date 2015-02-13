@@ -70,7 +70,7 @@ Alias /uploads /var/www/upload
 <Directory /var/www/static>
 </Directory>
 
-WSGISriptAlias / /var/django/labgeeks-buildout/bin/labgeeks.wsgi
+WSGIScriptAlias / /var/django/labgeeks-buildout/bin/labgeeks.wsgi
 ```
 
 In each directory directive, add
